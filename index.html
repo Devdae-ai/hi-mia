@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> hi mia </title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Styles -->
+  <style>
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      color: #ff4d6d;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0;
+      }
+      50% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center text-center bg-pink-100 overflow-x-hidden">
+
+  <!-- Hearts Container -->
+  <div id="hearts"></div>
+
+  <!-- Main Card -->
+  <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl max-w-sm w-full mx-4">
+    
+    <h1 class="text-3xl sm:text-4xl font-bold text-pink-600 mb-4">
+      Will you be my Valentine? 😁
+    </h1>
+
+    <!-- Center Image -->
+    <img
+      src="https://i.pinimg.com/736x/da/77/d9/da77d9abc83c947fbe9b7340864ec0e3.jpg"
+      alt="Valentine"
+      class="rounded-2xl mx-auto mb-6 w-64 h-64 object-cover shadow-lg"
+    />
+
+    <!-- Buttons -->
+    <div class="flex justify-center gap-4 mt-4 flex-wrap">
+      <button
+        id="yesBtn"
+        class="bg-pink-500 text-white font-bold px-6 py-3 rounded-full transition-all duration-300"
+      >
+        YES 💘
+      </button>
+
+      <button
+        id="noBtn"
+        class="bg-gray-400 text-white font-bold px-6 py-3 rounded-full transition-all duration-300"
+      >
+        NO 👎🏻
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+
+   
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    let noClickCount = 0;
+    let yesScale = 1;
+
+    const noTexts = [
+      "are u sure?",
+      "weh? :(",
+      "really?",
+      ":("
+    ];
+
+    noBtn.addEventListener("click", () => {
+      noClickCount++;
+
+      if (noClickCount <= noTexts.length) {
+        noBtn.textContent = noTexts[noClickCount - 1];
+      }
+
+      yesScale += 0.25;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div class="min-h-screen flex items-center justify-center bg-pink-200 text-center">
+          <h1 class="text-4xl sm:text-6xl font-bold text-pink-700">
+            YAY 😝 <br />
+            See you on Valentine’s
+          </h1>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
